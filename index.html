@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141416">
+<title>Заставка РТР — редактор</title>
+<link rel="stylesheet" href="style.css">
+<script src="logos.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="logo-light.js" defer></script>
+<script src="cube-camera.js" defer></script>
+<script src="cube.js" defer></script>
+<script src="lettering.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="editor.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="brand-bar">
+    <span class="brand-name" data-i18n="brand">ВГТРК</span>
+    <div class="header-right">
+      <span class="local-processing" data-i18n="onDevice">Обработка на устройстве</span>
+      <div class="language-switch" role="group" aria-label="Язык интерфейса" data-i18n-aria="language">
+        <button type="button" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <div class="intro"><h1 data-i18n="heading">Заставка РТР</h1></div>
+  <div class="workspace">
+    <section class="viewer" aria-label="Предпросмотр" data-i18n-aria="preview">
+      <div class="viewer-top"><span data-i18n="preview">Предпросмотр</span><span>1920 × 1080 / 16:9</span></div>
+      <div class="preview-area">
+      <div class="viewport" id="viewport">
+        <div class="stage" id="stage" role="img" aria-label="Кадр заставки" data-i18n-aria="stage">
+          <canvas class="background" id="background" width="240" height="135"></canvas>
+          <div class="background-tint" id="backgroundTint"></div>
+          <canvas class="particles" id="particles" width="960" height="540" aria-hidden="true"></canvas>
+          <div class="plaque-crop" id="plaqueCrop">
+            <div class="plaque"><canvas id="plaqueLight" width="270" height="84" aria-hidden="true"></canvas><span id="wordmark"></span><svg class="standard-wordmark" viewBox="0 0 141.675 43.149" aria-hidden="true"><path transform="translate(123.4315 20.5318) scale(1 -1)" d="M0 0 L-3.059 0 C-4.638 0 -5.779 1.212 -5.779 3.058 C-5.779 4.874 -4.638 6.117 -3.059 6.117 L0 6.117 Z M-3.294 10.318 C-7.897 10.318 -10.754 6.892 -10.754 3.058 C-10.754 0.302 -9.342 -2.251 -6.787 -3.396 L-11.022 -12.404 L-5.512 -12.404 L-1.881 -4.103 L0 -4.103 L0 -12.404 L4.943 -12.404 L4.943 10.318 Z M-26.752 -2.992 C-26.686 -1.714 -26.652 -0.504 -26.652 0.469 L-26.652 10.318 L-31.591 10.318 L-31.591 -12.404 L-27.559 -12.404 L-19.188 0.841 C-19.292 -0.471 -19.323 -1.714 -19.323 -2.723 L-19.323 -12.404 L-14.382 -12.404 L-14.382 10.318 L-18.381 10.318 Z M-41.974 6.553 C-40.091 6.553 -38.246 6.25 -36.396 5.68 L-35.453 9.714 C-37.638 10.419 -39.791 10.757 -42.008 10.757 C-47.32 10.757 -51.283 7.695 -51.283 1.411 L-51.283 -3.496 C-51.283 -9.779 -47.32 -12.843 -42.008 -12.843 C-39.791 -12.843 -37.638 -12.504 -35.453 -11.801 L-36.396 -7.73 C-38.246 -8.368 -40.091 -8.639 -41.974 -8.639 C-44.664 -8.639 -46.344 -7.192 -46.344 -3.057 L-46.344 1.006 C-46.344 5.106 -44.664 6.553 -41.974 6.553 M-61.097 6.553 C-59.214 6.553 -57.365 6.25 -55.517 5.68 L-54.578 9.714 C-56.758 10.419 -58.911 10.757 -61.13 10.757 C-66.442 10.757 -70.407 7.695 -70.407 1.411 L-70.407 -3.496 C-70.407 -9.779 -66.442 -12.843 -61.13 -12.843 C-58.911 -12.843 -56.758 -12.504 -54.578 -11.801 L-55.517 -7.73 C-57.365 -8.368 -59.214 -8.639 -61.097 -8.639 C-63.786 -8.639 -65.467 -7.192 -65.467 -3.057 L-65.467 1.006 C-65.467 5.106 -63.786 6.553 -61.097 6.553 M-78.906 -3.092 C-78.906 -7.295 -80.622 -8.639 -82.974 -8.639 C-85.36 -8.639 -87.005 -7.295 -87.005 -3.092 L-87.005 1.006 C-87.005 5.106 -85.36 6.553 -82.974 6.553 C-80.622 6.553 -78.906 5.106 -78.906 1.006 Z M-82.974 10.757 C-87.914 10.757 -91.948 7.595 -91.948 1.345 L-91.948 -3.463 C-91.948 -9.748 -87.914 -12.843 -82.974 -12.843 C-77.999 -12.843 -73.966 -9.748 -73.966 -3.463 L-73.966 1.345 C-73.966 7.595 -77.999 10.757 -82.974 10.757 M-102.199 0 L-105.189 0 L-105.189 6.117 L-102.199 6.117 C-100.615 6.117 -99.576 4.874 -99.576 3.058 C-99.576 1.212 -100.615 0 -102.199 0 M-102.029 10.318 L-110.13 10.318 L-110.13 -12.404 L-105.189 -12.404 L-105.189 -4.103 L-102.029 -4.103 C-97.424 -4.103 -94.566 -0.773 -94.566 3.058 C-94.566 6.892 -97.424 10.318 -102.029 10.318"/></svg></div>
+          </div>
+          <div class="cube-volume" id="cubeVolume">
+          <svg class="cube" id="cube" viewBox="0 0 320 180" aria-hidden="true">
+            <defs>
+              <clipPath id="cubeClip"></clipPath>
+              <radialGradient id="cubeBody0" cx="53%" cy="51%" r="65%">
+                <stop class="body-light"/><stop class="body-mid" offset=".58"/><stop class="body-deep" offset="1"/>
+              </radialGradient>
+              <radialGradient id="cubeBody1" cx="45%" cy="51%" r="72%">
+                <stop class="body-hot"/><stop class="body-mid" offset=".57"/><stop class="body-deep" offset="1"/>
+              </radialGradient>
+              <linearGradient id="redEdgeColor"></linearGradient>
+              <linearGradient id="movingFaceGlints" gradientUnits="userSpaceOnUse"></linearGradient>
+              <linearGradient id="redEdgeFade" x2="0" y2="1">
+                <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+              </linearGradient>
+              <mask id="redEdgeMask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#redEdgeFade)"/></mask>
+              <linearGradient id="cubeFrontal" x1="0" x2="0" y2="1"></linearGradient>
+              <radialGradient id="cubeBodyMuted" cx="48%" cy="48%" r="66%">
+                <stop class="body-mid"/><stop class="body-rim" offset=".63"/><stop class="body-deep" offset="1"/>
+              </radialGradient>
+              <linearGradient id="cubeInner" x2=".8" y2="1">
+                <stop stop-color="#ffd1bd" stop-opacity=".29"/><stop class="body-hot" offset=".63" stop-opacity=".65"/><stop class="body-light" offset="1" stop-opacity=".68"/>
+              </linearGradient>
+              <linearGradient id="specSoft" x1="0" y1="0" x2=".95" y2=".87">
+                <stop stop-color="#fff7e6" stop-opacity=".46"/><stop stop-color="#ffb29d" offset=".6" stop-opacity=".57"/><stop stop-color="#f3bdbb" offset="1" stop-opacity=".32"/>
+              </linearGradient>
+              <linearGradient id="specWarm" x1="0" y1=".7" x2="1" y2=".24">
+                <stop stop-color="#9d9ca5" stop-opacity=".91"/><stop stop-color="#c7a7a3" offset=".5" stop-opacity=".66"/><stop stop-color="#eea494" offset="1" stop-opacity=".35"/>
+              </linearGradient>
+              <linearGradient id="specGlass" x1="0" y1=".5" x2="1" y2=".62">
+                <stop stop-color="#c3acb1" stop-opacity=".9"/><stop stop-color="#fff2e3" offset="1" stop-opacity=".65"/>
+              </linearGradient>
+              <filter id="cubeMaterialColor" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix"/>
+                <feGaussianBlur stdDeviation=".12"/>
+              </filter>
+              <filter id="optics7" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+                <feGaussianBlur stdDeviation=".72"/>
+              </filter>
+              <filter id="cubeReflectionEdge" x="-12%" y="-8%" width="124%" height="116%" color-interpolation-filters="sRGB">
+                <feGaussianBlur stdDeviation=".32"/>
+              </filter>
+              <linearGradient id="cubeStrip7" x1="0" y1=".2" x2="1" y2=".5">
+                <stop stop-color="#dbd8dc" stop-opacity=".72"/><stop stop-color="#ecd6cc" offset=".52" stop-opacity=".69"/><stop stop-color="#e6a693" offset="1" stop-opacity=".57"/>
+              </linearGradient>
+              <linearGradient id="cubeCurve7" x1="0" x2="1">
+                <stop stop-color="#f8c0b0" stop-opacity=".7"/><stop class="body-hot" offset=".58" stop-opacity=".17"/><stop class="body-mid" offset="1" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="smallGloss" x2=".55" y2=".89">
+                <stop stop-color="#ffdfcf" stop-opacity=".72"/><stop stop-color="#ffc1ad" offset=".48" stop-opacity=".42"/><stop stop-color="#e5b5b0" offset="1" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="seam" x2="0" y2="1">
+                <stop stop-color="#f4cdc7" stop-opacity=".67"/><stop stop-color="#840c17" offset=".45" stop-opacity=".68"/><stop stop-color="#f9dcdb" offset="1" stop-opacity=".30"/>
+              </linearGradient>
+            </defs>
+            <g id="cubeDrawing"></g>
+          </svg>
+          <div class="letter-frame"><svg class="letter-walls" viewBox="0 0 960 540" aria-hidden="true"></svg><div class="optical-window" hidden><div class="optical-image"><div class="mark"></div></div></div><div class="projected" id="projectedA"><div class="mark"></div></div></div>
+          <div class="letter-frame"><svg class="letter-walls" viewBox="0 0 960 540" aria-hidden="true"></svg><div class="optical-window" hidden><div class="optical-image"><div class="mark"></div></div></div><div class="projected" id="projectedB"><div class="mark"></div></div></div>
+          </div>
+          <canvas class="logo-bloom" id="logoBloom" width="960" height="37" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      </div>
+      <div class="transport">
+        <button id="play" class="play-button" type="button" aria-label="Воспроизвести" aria-pressed="false"></button>
+        <button id="fullscreen" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>\n        <button id="replay" class="replay-button" type="button" aria-label="С начала" title="С начала" data-i18n-aria="replay" data-i18n-title="replay">↻</button>
+        <output id="time" for="position">0,00 с</output>
+        <input id="position" type="range" min="0" max="124" value="124" aria-label="Кадр" data-i18n-aria="frame">
+        <label class="sound-toggle" title="Звук в предпросмотре" data-i18n-title="previewSound"><input type="checkbox" id="sound" checked aria-label="Звук в предпросмотре" data-i18n-aria="previewSound"> <span data-i18n="sound">Звук</span></label>
+      </div>
+    </section>
+    <form id="controls">
+      <section class="panel-section">
+      <div class="panel-heading"><h2 data-i18n="content">Содержание</h2><button type="button" id="reset" class="reset-button" data-i18n="reset">Сбросить</button></div>
+      <label class="field"><span data-i18n="titleLabel">Текст синей плашки</span> <input id="title" type="text" maxlength="100" value="РОССИЯ" autocomplete="off" spellcheck="false"></label>
+      <label class="field"><span data-i18n="emblem">Векторная эмблема</span> <select id="logo">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="24">24</option>
+        <option value="K">К</option>
+        <option value="rtr-cyr" selected>РТР</option>
+        <option value="rtr-lat">RTR</option>
+        <option value="custom" data-i18n="customSvg" disabled>Свой SVG</option>
+      </select></label>
+      <div class="file-control">
+        <input class="file-overlay" id="upload" type="file" accept=".svg,image/svg+xml" aria-label="Загрузить свой SVG" data-i18n-aria="uploadSvg">
+        <label class="button" for="upload" data-i18n="uploadSvg">Загрузить свой SVG</label>
+      </div>
+      </section>
+      <section class="panel-section">
+      <h2 data-i18n="colors">Цвета</h2>
+      <div class="palettes">
+        <label><span data-i18n="blue">Плашка</span> <input id="blue" type="color" value="#0054d8"></label>
+        <label><span data-i18n="red">Куб</span> <input id="red" type="color" value="#ce0820"></label>
+        <label><span data-i18n="textColor">Текст</span> <input id="textColor" type="color" value="#ffffff"></label>
+        <label><span data-i18n="markColor">Эмблема</span> <input id="markColor" type="color" value="#ffffff"></label>
+        <label><span data-i18n="backgroundColor">Фон</span> <input id="backgroundColor" type="color" value="#101e38"></label>
+        <label><span data-i18n="lightColor">Засветка</span> <input id="lightColor" type="color" value="#437aff"></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="save" data-i18n="save">Скачать настройки</button>
+        <div class="file-control">
+          <input class="file-overlay" id="open" type="file" accept=".json,application/json" aria-label="Открыть настройки" data-i18n-aria="open">
+          <label class="button" for="open" data-i18n="open">Открыть настройки</label>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+      </section>
+      <section class="panel-section">
+        <h2>Типографика</h2>
+        <label class="field">Шрифт заголовка <select id="titleFont"><option value="Russia">Russia Bold (оригинальный)</option></select></label>
+        <div class="type-grid">
+          <label class="field">Размер <input id="typeSize" type="number" min="8" max="120" value="29"></label>
+          <label class="field">Интервал, px <input id="typeSpacing" type="number" min="-5" max="20" step=".1" value=".52"></label>
+          <label class="field">Жирность <select id="typeWeight"><option value="400">Обычная</option><option value="500">Medium</option><option value="700" selected>Bold</option><option value="900">Black</option></select></label>
+          <label class="field">Прозрачность <input id="typeOpacity" type="range" min="0" max="1" step=".01" value="1"></label>\n          <label class="field">Обводка, px <input id="typeStroke" type="number" min="0" max="8" step=".5" value="0"></label>\n          <label class="field">Тень <select id="typeShadow"><option value="0">Нет</option><option value="1">Да</option></select></label>
+        </div>
+        <label class="field">Выравнивание <select id="typeAlign"><option value="left">Слева</option><option value="center">По центру</option><option value="right">Справа</option></select></label>
+        <p class="hint">Параметры применяются к тексту синей плашки.</p>
+      </section>
+      <section class="panel-section">
+        <div class="panel-heading"><h2>Собственные шрифты</h2><span class="hint">Локально</span></div>
+        <div class="file-control">
+          <input class="file-overlay" id="fontUpload" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
+          <label class="button" for="fontUpload">Загрузить TTF / OTF / WOFF</label>
+        </div>
+        <div id="fontList" class="font-list"></div>
+        <p class="hint">Файлы хранятся в IndexedDB этого браузера и не отправляются на сервер.</p>
+      </section>
+      <section class="panel-section">
+        <div class="panel-heading"><h2>Текстовые слои</h2><button type="button" id="addTextLayer">＋ Добавить</button></div>
+        <div id="textLayers" class="layer-list"></div>
+        <p class="hint">Перетаскивайте слои мышью прямо в окне предпросмотра.</p>
+      </section>
+      <section class="panel-section">
+        <h2>Параметры экспорта</h2>
+        <div class="type-grid">
+          <label class="field">Разрешение <select id="exportResolution"><option value="1920">1080p</option><option value="1280">720p</option><option value="3840">4K</option></select></label>
+          <label class="field">FPS <select id="exportFps"><option>25</option><option>30</option><option>60</option></select></label>
+        </div>
+        <label class="field">Скорость предпросмотра <select id="playbackSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>\n        <label class="field">Длительность (сек.) <input id="exportDuration" type="number" min="1" max="5" value="5"></label>
+      </section>
+      <section class="panel-section">
+        <h2>Пресеты и проекты</h2>
+        <div class="type-grid">
+          <label class="field">Пресет <select id="presetSelect"><option value="original">Оригинал ВГТРК</option><option value="minimal">Минималистичный</option><option value="contrast">Контрастный</option></select></label>
+          <label class="field">Имя пресета <input id="presetName" type="text" placeholder="Мой пресет"></label>
+        </div>
+        <div class="actions"><button type="button" id="applyPreset">Применить</button><button type="button" id="savePreset">Сохранить пресет</button></div>
+      </section>
+      <section class="panel-section export-panel">
+        <h2 data-i18n="export">Экспорт видео</h2>
+        <dl class="export-spec">
+          <div>
+            <dt><label for="exportFormat" data-i18n="format">Формат</label></dt>
+            <dd><select id="exportFormat"><option value="mp4">MP4</option><option value="webm">WebM</option><option value="png">PNG кадр</option></select></dd>
+          </div>
+          <div><dt data-i18n="resolution">Разрешение</dt><dd>1920 × 1080</dd></div>
+          <div><dt data-i18n="duration">Длительность</dt><dd data-i18n="fiveSeconds">5 с</dd></div>
+          <div><dt data-i18n="frameRate">Частота кадров</dt><dd data-i18n="fps">25 кадр/с</dd></div>
+        </dl>
+        <button type="button" id="exportVideo" class="export-button"><span><span data-i18n="downloadVideo">Скачать</span> <span id="exportExtension">MP4</span></span><span aria-hidden="true">↓</span></button>
+        <div class="export-progress" id="exportProgress" hidden>
+          <progress id="progress" max="125" value="0" aria-label="Ход экспорта видео" data-i18n-aria="progress"></progress>
+          <button id="cancelExport" type="button" data-i18n="cancel">Отменить</button>
+        </div>
+        <p id="exportStatus" role="status" hidden></p>
+        <a id="downloadVideo" class="download-link" data-i18n="downloadAgain" hidden>Скачать ещё раз</a>
+      </section>
+    </form>
+  </div>
+</main>
+<audio id="audio" src="assets/sound-dual-mono.wav" preload="auto"></audio>
+</body>
+</html>
