@@ -6,11 +6,6 @@
 
 **Модернизация оригинального браузерного генератора заставок ВГТРК**
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?logo=javascript)](https://developer.mozilla.org/ru/docs/Web/JavaScript)
-[![HTML5](https://img.shields.io/badge/HTML5-Canvas-orange?logo=html5)](https://developer.mozilla.org/ru/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-Styling-blue?logo=css3)](https://developer.mozilla.org/ru/docs/Web/CSS)
-[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-black?logo=github)](https://pages.github.com/)
-
 <br>
 
 **🌐 Онлайн-версия: [СКОРО]**
